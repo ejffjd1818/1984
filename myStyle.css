@@ -1,0 +1,428 @@
+/* 
+ 1. BASE RESET & CURSOR
+*/
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b;
+    overflow: hidden;
+    cursor: crosshair; /* 조준점 커서로 긴장감 유지 */
+}
+
+/* 
+ 2. FILM GRAIN & CRT DISTORTION (모던 미세 그레인 효과)
+*/
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.07; 
+}
+
+.grain-overlay::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: -100%;
+    left: -100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: grain-animation 8s steps(10) infinite;
+}
+
+@keyframes grain-animation {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -10%); }
+    30% { transform: translate(-15%, 5%); }
+    50% { transform: translate(10%, 10%); }
+    70% { transform: translate(5%, -15%); }
+    90% { transform: translate(-10%, 5%); }
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.28) 50%
+    ), linear-gradient(
+        90deg, 
+        rgba(255, 0, 0, 0.03), 
+        rgba(0, 255, 0, 0.01), 
+        rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    z-index: 998;
+}
+
+/* ----------------------------------------------------
+ 3. FULLSCREEN TELESCREEN LAYOUT
+---------------------------------------------------- */
+.telescreen-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.eye-wrapper {
+    width: 90%;
+    max-width: 550px; 
+    aspect-ratio: 16/10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.telescreen-eye {
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.eye-lid {
+    stroke: #262626; 
+    stroke-width: 1.5;
+}
+
+.eye-iris {
+    fill: #111111;
+    stroke: #ff3333; 
+    stroke-width: 2;
+    transition: transform 0.05s ease-out;
+}
+
+.eye-pupil {
+    fill: #ff3333;
+    transition: transform 0.03s ease-out;
+}
+
+
+
+/* ----------------------------------------------------
+ 1. BASE SYSTEM RESET
+---------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: crosshair;
+}
+
+body, html {
+    width: 100%;
+    background-color: #0b0b0b;
+    color: #d1d1d1;
+    font-family: 'JetBrains Mono', 'Malgun Gothic', monospace;
+    scroll-behavior: smooth;
+}
+
+.container-md {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.text-center { text-align: center; }
+
+/* ----------------------------------------------------
+ 2. FILM GRAIN & SCANLINES (디스토피아 무드 감막)
+---------------------------------------------------- */
+.grain-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: transparent; pointer-events: none; z-index: 999; opacity: 0.06;
+}
+.grain-overlay::before {
+    content: ""; position: absolute; width: 300%; height: 300%; top: -100%; left: -100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: grain-animation 8s steps(10) infinite;
+}
+@keyframes grain-animation {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -10%); }
+    30% { transform: translate(-15%, 5%); }
+    50% { transform: translate(10%, 10%); }
+    70% { transform: translate(5%, -15%); }
+    90% { transform: translate(-10%, 5%); }
+}
+
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px; pointer-events: none; z-index: 998;
+}
+
+/* ----------------------------------------------------
+ 3. INTRO GATE (눈동자 화면 스테이지)
+---------------------------------------------------- */
+.intro-fullscreen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0; left: 0;
+    background-color: #0b0b0b;
+    z-index: 100;
+    transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease;
+}
+
+.eye-wrapper {
+    width: 90%;
+    max-width: 480px;
+    aspect-ratio: 16/10;
+}
+
+.telescreen-eye { width: 100%; height: 100%; fill: none; }
+.eye-lid { stroke: #262626; stroke-width: 1.5; }
+.eye-iris { fill: #111111; stroke: #ff3333; stroke-width: 2; transition: transform 0.05s ease-out; }
+.eye-pupil { fill: #ff3333; transition: transform 0.03s ease-out; }
+
+.click-prompt {
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #555555;
+    animation: blink 2s infinite steps(1);
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* 인트로 붕괴 상태 클래스 */
+.intro-fullscreen.disappeared {
+    transform: translateY(-100vh); /* 화면 위로 차갑게 걷혀 올라감 */
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----------------------------------------------------
+ 4. MAIN CONTENT CORE & LAYOUT
+---------------------------------------------------- */
+#main-content {
+    opacity: 0;
+    transition: opacity 1s ease-in;
+    padding-top: 40px; /* 상단 바 공간 */
+}
+#main-content.content-visible { opacity: 1; }
+
+.system-bar {
+    position: fixed; top: 0; left: 0; width: 100%; height: 40px;
+    background-color: #0d0d0d; border-bottom: 1px solid #1a1a1a;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 20px; font-size: 10px; color: #555555; letter-spacing: 1px; z-index: 90;
+}
+
+.section {
+    padding: 120px 0;
+    border-bottom: 1px solid #141414;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.section-meta { font-size: 11px; color: #ff3333; letter-spacing: 2px; margin-bottom: 15px; font-weight: bold; }
+h3 { font-size: 32px; color: #ffffff; font-weight: 700; margin-bottom: 15px; letter-spacing: -1px; }
+.description { font-size: 14px; color: #777777; line-height: 1.6; margin-bottom: 40px; }
+
+/* SECTION 1: 타이포그래피 슬로건 무드 */
+.slogan-section { background-color: #080808; justify-content: center; text-align: center; }
+.slogan-text { font-size: 64px; font-weight: 900; line-height: 1.2; color: #ffffff; letter-spacing: -2px; text-transform: uppercase; }
+
+/* SECTION 2: 일기장 검열 구역 */
+.diary-box { position: relative; width: 100%; }
+#diary-input {
+    width: 100%; height: 200px; background-color: #0d0d0d; border: 1px solid #222222;
+    padding: 20px; color: #ffffff; font-family: inherit; font-size: 15px; outline: none; resize: none;
+    transition: border-color 0.3s;
+}
+#diary-input:focus { border-color: #ff3333; }
+.censor-alert {
+    position: absolute; bottom: -30px; left: 0; font-size: 11px; color: #ff3333; font-weight: bold; display: none;
+}
+
+/* SECTION 3: 신어 카드 인터랙션 GRID */
+.card-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
+    gap: 20px; 
+}
+
+.newspeak-card {
+    height: 180px; 
+    perspective: 1000px; /* 입체감 깊이 정의 */
+    position: relative; 
+    background-color: transparent; /* 배경은 내부 부모에게 양보 */
+    border: none;
+    padding: 0;
+}
+
+/* 카드의 앞면과 뒷면을 감싸는 실제 회전용 부모 박스 */
+.newspeak-card .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* 회전 속도 (0.6초 동안 묵직하게) */
+    transform-style: preserve-3d; /* 3D 입체 효과 유지 */
+    border: 1px solid #222222;
+    background-color: #0e0e0e;
+}
+/* 앞면과 뒷면 공통 스타일 */
+.newspeak-card .card-front,
+.newspeak-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden; /* 뒤집혔을 때 반대면을 투명하게 숨김 */
+    box-sizing: border-box;
+}
+
+/* 앞면 스타일 */
+.newspeak-card .card-front { 
+    font-size: 16px; 
+    color: #ffffff; 
+    font-weight: bold; 
+    z-index: 2;
+}
+
+/* 뒷면 스타일 */
+.newspeak-card .card-back { 
+    font-size: 13px; 
+    color: #ff3333; 
+    line-height: 1.5; 
+    transform: rotateY(180deg); /* 미리 뒤집어 놓음 */
+    background-color: #0b0b0b; /* 뒷면은 좀 더 어둡게 대조 */
+}
+
+/* ----------------------------------------------------
+   클릭(flipped)되었을 때 작동하는 애니메이션 클래스
+---------------------------------------------------- */
+.newspeak-card.flipped .card-inner { 
+    transform: rotateY(180deg); /* Y축 기준으로 180도 회전 */
+    border-color: #ff3333; /* 뒤집혔을 때 테두리를 붉게 변경 */
+}
+
+/* SECTION 4: 증오의 시간 */
+.video-placeholder {
+    width: 100%; aspect-ratio: 16/9; background-color: #000; margin-bottom: 30px;
+    position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center;
+    border: 1px solid #1a1a1a;
+}
+.video-overlay-text { font-size: 24px; font-weight: 900; color: #222; letter-spacing: 5px; z-index: 5; }
+.btn-hate {
+    background: transparent; border: 1px solid #ff3333; color: #ff3333; padding: 15px 40px;
+    font-family: inherit; font-size: 12px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s;
+}
+.btn-hate:hover { background: #ff3333; color: #000; box-shadow: 0 0 15px rgba(255,51,51,0.3); }
+
+/* SECTION 5: 현실 대조 분할 */
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.split-box { background-color: #0d0d0d; border: 1px solid #1a1a1a; padding: 30px; }
+.split-box h4 { font-size: 16px; color: #ffffff; margin-bottom: 12px; }
+.split-box p { font-size: 13px; color: #666666; line-height: 1.6; }
+.split-box.highlighted { border-left: 3px solid #ff3333; }
+.split-box.highlighted h4 { color: #ff3333; }
+.split-box.highlighted p { color: #888888; }
+
+/* SECTION 6: 마감 피날레 */
+.closing-section { background-color: #050505; align-items: center; justify-content: center; }
+.final-warning { color: #ff3333; font-size: 11px; letter-spacing: 3px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+.book-title { font-size: 42px; color: #fff; font-weight: 900; margin-bottom: 10px; }
+.final-message { font-size: 14px; color: #777777; margin-bottom: 40px; }
+.btn-buy {
+    display: inline-block; text-decoration: none; background: #ff3333; color: #000; padding: 18px 50px;
+    font-size: 13px; font-weight: 900; letter-spacing: 1px; transition: background 0.3s;
+}
+.btn-buy:hover { background: #cc2424; }
+.main-footer { margin-top: 100px; font-size: 9px; color: #333333; letter-spacing: 2px; }
+
+@media (max-width: 768px) {
+    .split-grid { grid-template-columns: 1fr; }
+    .slogan-text { font-size: 40px; }
+}
+
+
+/* ----------------------------------------------------
+   증오의 시간 고도화 인터랙션 스타일
+---------------------------------------------------- */
+.hate-system-ui {
+    max-width: 400px;
+    margin: 20px auto;
+    font-family: inherit;
+}
+
+.hate-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hate-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #ff3333;
+    transition: width 0.1s ease-out;
+}
+
+.hate-counter {
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* 타격 시 번쩍이는 붉은 레이어 */
+.glitch-flash-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(255, 51, 51, 0);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 타격 시 자바스크립트로 추가할 애니메이션 클래스 */
+.flash-active {
+    animation: hate-flash-anim 0.15s ease-out;
+}
+
+@keyframes hate-flash-anim {
+    0% { background-color: rgba(255, 51, 51, 0.6); transform: scale(1.02); }
+    50% { background-color: rgba(255, 51, 51, 0.2); transform: scale(0.99); }
+    100% { background-color: rgba(255, 51, 51, 0); transform: scale(1); }
+}
+
+/* 10회 완료 후 스크린 잠금 상태 */
+.telescreen-locked {
+    border-color: #ff3333 !important;
+    box-shadow: 0 0 25px rgba(255, 51, 51, 0.2);
+}
