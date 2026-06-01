@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1984</title>
+    <link rel="stylesheet" href="myStyle.css">
+</head>
+<body>
+
+    <div class="grain-overlay"></div>
+    <div class="scanlines"></div>
+
+    <div id="intro-gate" class="intro-fullscreen">
+        <div class="eye-wrapper">
+            <svg class="telescreen-eye" viewBox="0 0 400 250">
+                <path class="eye-lid" d="M 50 125 Q 200 30 350 125 Q 200 220 50 125 Z" />
+                <g id="iris-group">
+                    <circle class="eye-iris" cx="200" cy="125" r="45" />
+                    <circle class="eye-pupil" cx="200" cy="125" r="18" />
+                </g>
+            </svg>
+        </div>
+        <div class="click-prompt">CLICK TO VERIFY SYSTEM</div>
+    </div>
+
+    <main id="main-content" class="content-hidden">
+        
+        <header class="system-bar">
+            <div class="bar-left"></div>
+            <div class="bar-right"></div>
+        </header>
+
+        <section class="section slogan-section">
+            <div class="slogan-wrapper">
+                <h2 class="slogan-text">전쟁은 평화<br>자유는 예속<br>무지는 힘</h2>
+            </div>
+        </section>
+
+        <section class="section diary-section">
+            <div class="container-md">
+                <div class="section-meta">SECTION 02. THE DIARY OF WINSTON</div>
+                <h3>비밀 일기장</h3>
+                <p class="description">빅 브라더의 눈을 피해 당신의 주체성을 기록하십시오. 단, 감시망은 실시간으로 당신의 언어를 검열합니다.</p>
+                <div class="diary-box">
+                    <textarea id="diary-input" placeholder="감시를 피해 여기에 타이핑을 시작하십시오..."></textarea>
+                    <div id="censor-overlay" class="censor-alert">SYSTEM CRITICAL: 사상죄(Thinkcrime) 감지 - 실시간 텍스트 검열 중</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section newspeak-section">
+            <div class="container-md">
+                <div class="section-meta">SECTION 03. NEWSPEAK DICTIONARY</div>
+                <h3>신어 사전</h3>
+                <p class="description">체제가 인간의 주체성과 감정을 통제하기 위해 언어의 역사를 어떻게 파멸시키는지 확인하십시오.</p>
+                <div class="card-grid">
+                    <div class="newspeak-card" onclick="this.classList.toggle('flipped')">
+                        <div class="card-inner">
+                            <div class="card-front">사상죄</div>
+                            <div class="card-back">당의 이념에 반하는 생각만 품어도 성립되는 최고 존엄 모독죄.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="newspeak-card" onclick="this.classList.toggle('flipped')">
+                        <div class="card-inner">
+                            <div class="card-front">이중사고</div>
+                            <div class="card-back">모순되는 두 가지 신념을 동시에 받아들이고 두 가지 모두 진실이라고 믿는 통제 메커니즘.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="newspeak-card" onclick="this.classList.toggle('flipped')">
+                        <div class="card-inner">
+                            <div class="card-front">증오의 시간</div>
+                            <div class="card-back">당의 체제 전복자들을 향해 광적인 분노를 쏟아내게 함으로써 대중의 공격성을 왜곡, 통제하는 시간.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section hate-section">
+            <div class="container-md text-center">
+                <div class="section-meta">SECTION 04. TWO MINUTES HATE</div>
+                <h3>증오의 시간</h3>
+                <p class="description">화면을 광적으로 연타하여 배신자 골드스타인을 향한 주체할 수 없는 분노를 표출하십시오.</p>
+                
+                <div id="telescreen-hate" class="video-placeholder">
+                    <div class="glitch-static"></div>
+                    <div id="glitch-flash" class="glitch-flash-layer"></div>
+                    <div id="hate-target-text" class="video-overlay-text">BIG BROTHER IS WATCHING YOU</div>
+                </div>
+
+                <div class="hate-system-ui">
+                    <div class="hate-bar-container">
+                        <div id="hate-progress" class="hate-bar"></div>
+                    </div>
+                    <div class="hate-counter">HATE COUNT: <span id="hate-val">0</span> / 10</div>
+                </div>
+
+                <button id="btn-hate-trigger" class="btn-hate">화면 타격하기</button>
+            </div>
+        </section>
+
+        <section class="section reality-section">
+            <div class="container-md">
+                <div class="section-meta">SECTION 05. MODERN PANOPTICON</div>
+                <h3>1984와 오늘날의 현실</h3>
+                <div class="split-grid">
+                    <div class="split-box">
+                        <h4>오세아니아의 텔레스크린</h4>
+                        <p>거실마다 설치되어 사생활을 감시하고 국가 프로파간다를 일방적으로 송출하는 장치.</p>
+                    </div>
+                    <div class="split-box highlighted">
+                        <h4>현대의 알고리즘 권력 & CCTV</h4>
+                        <p>당신이 인지하지 못하는 사이에 스마트폰 렌즈, 쿠키 트래킹, 알고리즘 피드가 당신의 감정과 취향을 정교하게 프로파일링하고 통제합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section closing-section">
+            <div class="container-md text-center">
+                <div class="final-warning">모든 것을 의심하라. 이미 빅 브라더는 당신 곁에 와 있을지 모른다.</div>
+                <h2 class="book-title">조지 오웰《1984》</h2>
+                <p class="final-message">당신이 당연하게 누리는 자유와 주체성은 지금 안전합니까?</p>
+                <a href="https://product.kyobobook.co.kr/detail/S000000620214" class="btn-buy" target="_blank">1984 </a>
+                <footer class="main-footer">
+                    © MEDIA DESIGN 1 || HEEJIN PARK
+                </footer>
+            </div>
+        </section>
+
+    </main>
+    <script src="myScript.js"></script>
+</body>
+</html>
